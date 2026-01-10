@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+  <h2>Корзина</h2>
+
+  {% for item in cart.items.values() %}
+    <p>
+      {{ item.product.title }} × {{ item.qty }} = {{ item.total }} ₽
+      <a href="{{ url_for('remove', pid=item.product.id) }}">❌</a>
+    </p>
+  {% endfor %}
+
+  <h3>Итого: {{ cart.total_sum() }} ₽</h3>
+</div>
+
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ТВОЙ HTML ИЗ body.txt БЕЗ ИЗМЕНЕНИЙ -->
+<!-- Единственное отличие: кнопки -->
+
+
+<div style="height: 30pt;"></div>
+<div class="container">
+    <div class="products">
+        {% for product in products %}
+        <div class="product-card full-width" onclick="openModal(this)">
+            <img src="{{product.image_url}}" alt="Куртка РГУ им. А.Н. Косыгина">
+            <div class="product-info">
+                <div class="product-title">{{product.name}}</div>
+                <div class="product-price">{{product.price}}</div>
+                <button class="buy-btn" onclick="event.stopPropagation(); window.location.href='{{ url_for('add', pid=1) }}' ">Купить</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+<!-- Аналогично для остальных товаров -->
+
+ <script>
+       
+        let currentProduct = null;
+
+        function openModal(element) {
+            const titleElement = element.querySelector('.product-title');
+            const productTitle = titleElement.textContent;
+            
+            currentProduct = products[productTitle];
+            
+            if (currentProduct) {
+                resetSizeSelection();
+                
+                document.getElementById('modal-image').src = currentProduct.image;
+                document.getElementById('modal-title').textContent = currentProduct.title;
+                document.getElementById('modal-price').textContent = currentProduct.price;
+                document.getElementById('modal-description').textContent = currentProduct.description;
+                
+                const featuresList = document.getElementById('modal-features');
+                featuresList.innerHTML = '';
+                currentProduct.features.forEach(feature => {
+                    const li = document.createElement('li');
+                    li.textContent = feature;
+                    featuresList.appendChild(li);
+                });
+                
+                document.getElementById('modal').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function resetSizeSelection() {
+            const sizeSpans = document.querySelectorAll('.sizes span');
+            if (sizeSpans.length > 0) {
+                sizeSpans.forEach(function(span) {
+                    span.classList.remove('active');
+                });
+                sizeSpans[0].classList.add('active');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        document.querySelectorAll('.sizes span').forEach(function(sizeSpan) {
+            sizeSpan.addEventListener('click', function() {
+                document.querySelectorAll('.sizes span').forEach(function(span) {
+                    span.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            resetSizeSelection();
+        });  
+    </script>
+
+{% endblock %}

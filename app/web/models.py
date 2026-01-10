@@ -52,9 +52,10 @@ class Products(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String, nullable=False, index=True)
     price = db.Column(db.Numeric(10,2), nullable=False)
+    image_url = db.Column(db.String)
+
     stock = db.Column(db.Integer, nullable=False)
     description = db.Column(db.Text)
-    image_url = db.Column(db.String)
     created_at = db.Column(db.DateTime, default=datetime.datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.datetime.utcnow)
     is_active = db.Column(db.Boolean, default=True)
