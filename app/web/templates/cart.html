@@ -5,12 +5,6 @@
   <h2>Корзина</h2>
 
   {% for item in cart.items.values() %}
-<<<<<<< HEAD
-    <p>
-      {{ item.product.title }} × {{ item.qty }} = {{ item.total }} ₽
-      <a href="{{ url_for('remove', pid=item.product.id) }}">❌</a>
-    </p>
-=======
     <div class="cart-row">
       <img class="cart-img" src="{{ item.product.image_url }}" alt="{{ item.product.name }}">
 
@@ -39,7 +33,6 @@
       {% endif %}
 
     </div>
->>>>>>> 1b49eef19a4113a744fe71454db17205ba5bb6e7
   {% endfor %}
 
   <h3>Итого: {{ cart.total_sum() }} ₽</h3>

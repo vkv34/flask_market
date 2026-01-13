@@ -92,14 +92,11 @@ header {
   background: white;
 }
 
-<<<<<<< HEAD
-=======
 .header-logo {
   cursor: pointer;
 }
 
 
->>>>>>> 1b49eef19a4113a744fe71454db17205ba5bb6e7
 .header-inner {
   display: flex;
   justify-content: space-between;
@@ -122,7 +119,6 @@ header {
   font-size: 16px;
 }
 
-<<<<<<< HEAD
 .header-menu {
   display: flex;
   margin-top: 17px;
@@ -132,7 +128,6 @@ header {
   display: grid;
   justify-items: center;
   padding: 0 8px;
-=======
 .header-menu{
   display: flex;
   margin-top: 17px;
@@ -160,7 +155,6 @@ header {
   justify-items: center;
   width: 24px;   /* можно под размер твоих иконок */
   height: 24px;
->>>>>>> 1b49eef19a4113a744fe71454db17205ba5bb6e7
 }
 
 main div {
@@ -519,8 +513,6 @@ body {
     font-weight: 600;
 }
 
-<<<<<<< HEAD
-=======
 /* ===== AUTH ===== */
 .auth-wrapper {
   min-height: calc(100vh - 160px);
@@ -608,7 +600,6 @@ body {
 }
 
 
->>>>>>> 1b49eef19a4113a744fe71454db17205ba5bb6e7
 .cart {
     background: #000;
     color: #fff;
@@ -619,8 +610,6 @@ body {
     background: #333;
 }
 
-<<<<<<< HEAD
-=======
 .cart-badge{
   position: absolute;
   top: -6px;
@@ -667,7 +656,6 @@ body {
   padding:6px 10px;
 }
 
->>>>>>> 1b49eef19a4113a744fe71454db17205ba5bb6e7
 .buy-now {
     background: #fff;
     border: 2px solid #000;
