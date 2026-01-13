@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- ===== HEADER (1 В 1) ===== -->
+<header class="header">
+  <div class="header-inner">
+    <a href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='icons/logo.svg') }}" class="header-logo">
+    </a>
+
+
+    <div class="header-search">
+      <img src="{{ url_for('static', filename='icons/search.svg') }}">
+      <input type="text" placeholder="Поиск">
+    </div>
+
+    <div class="header-menu">
+      <a class="menu-item" href="#">
+        <img src="{{ url_for('static', filename='icons/catalog.svg') }}">
+        <div>Каталог</div>
+      </a>
+
+      <a class="menu-item" href="#">
+        <img src="{{ url_for('static', filename='icons/favorite.svg') }}">
+        <div>Избранное</div>
+      </a>
+
+      <a class="menu-item menu-item--cart" href="{{ url_for('cart') }}">
+        <span class="menu-icon-wrap">
+          <img src="{{ url_for('static', filename='icons/cart.svg') }}">
+          {% if cart_count %}
+            <span class="cart-badge">{{ cart_count }}</span>
+          {% endif %}
+        </span>
+        <div>Корзина</div>
+      </a>
+
+      {% if current_user.is_authenticated %}
+        <a class="menu-item" href="#">
+          <img src="{{ url_for('static', filename='icons/user.svg') }}">
+          <div>{{ current_user.username }}</div>
+        </a>
+
+        <a class="menu-item" href="{{ url_for('orders') }}">
+          <img src="{{ url_for('static', filename='icons/orders.svg') }}">
+          <div>Заказы</div>
+        </a>
+
+        <a class="menu-item" href="{{ url_for('logout') }}">
+          <img src="{{ url_for('static', filename='icons/logout.svg') }}">
+          <div>Выйти</div>
+        </a>
+      {% else %}
+        <a class="menu-item" href="{{ url_for('login') }}">
+          <img src="{{ url_for('static', filename='icons/user.svg') }}">
+          <div>Войти</div>
+        </a>
+      {% endif %}
+
+    </div>
+
+  </div>
+</header>
+
+{% block content %}{% endblock %}
+
+<!-- ===== FOOTER (1 В 1) ===== -->
+{% include "footer.html" %}
+
+</body>
+</html>
