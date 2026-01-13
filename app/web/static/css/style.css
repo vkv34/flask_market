@@ -92,6 +92,14 @@ header {
   background: white;
 }
 
+<<<<<<< HEAD
+=======
+.header-logo {
+  cursor: pointer;
+}
+
+
+>>>>>>> 1b49eef19a4113a744fe71454db17205ba5bb6e7
 .header-inner {
   display: flex;
   justify-content: space-between;
@@ -114,6 +122,7 @@ header {
   font-size: 16px;
 }
 
+<<<<<<< HEAD
 .header-menu {
   display: flex;
   margin-top: 17px;
@@ -123,6 +132,35 @@ header {
   display: grid;
   justify-items: center;
   padding: 0 8px;
+=======
+.header-menu{
+  display: flex;
+  margin-top: 17px;
+  gap: 16px;
+}
+
+
+.menu-item{
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.menu-item img {
+  width: 24px;   /* ← нужный размер */
+  height: 24px;
+}
+
+.menu-icon-wrap{
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 24px;   /* можно под размер твоих иконок */
+  height: 24px;
+>>>>>>> 1b49eef19a4113a744fe71454db17205ba5bb6e7
 }
 
 main div {
@@ -481,6 +519,96 @@ body {
     font-weight: 600;
 }
 
+<<<<<<< HEAD
+=======
+/* ===== AUTH ===== */
+.auth-wrapper {
+  min-height: calc(100vh - 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 32px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.auth-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 24px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auth-field label {
+  font-size: 13px;
+  color: #555;
+}
+
+.auth-field input {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.auth-field input:focus {
+  outline: none;
+  border-color: #111;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.05);
+}
+
+.auth-btn {
+  margin-top: 8px;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: #111;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.auth-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.auth-error {
+  padding: 10px 14px;
+  background: #ffecec;
+  color: #c62828;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+
+>>>>>>> 1b49eef19a4113a744fe71454db17205ba5bb6e7
 .cart {
     background: #000;
     color: #fff;
@@ -491,6 +619,55 @@ body {
     background: #333;
 }
 
+<<<<<<< HEAD
+=======
+.cart-badge{
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.cart-row{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:12px 0;
+  border-bottom:1px solid #eee;
+}
+
+.cart-img{
+  width:72px;
+  height:72px;
+  object-fit:cover;
+  border-radius:10px;
+  flex:0 0 72px;
+}
+
+.cart-info{ flex:1; }
+
+.cart-title{
+  font-weight:600;
+  margin-bottom:4px;
+}
+
+.cart-meta{ opacity:.8; }
+
+.cart-remove{
+  text-decoration:none;
+  font-size:18px;
+  padding:6px 10px;
+}
+
+>>>>>>> 1b49eef19a4113a744fe71454db17205ba5bb6e7
 .buy-now {
     background: #fff;
     border: 2px solid #000;

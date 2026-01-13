@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h2>Заказ №{{ order.id }}</h2>
+  <p>Статус: <b>{{ order.status.name }}</b></p>
+  <p>Дата: {{ order.created_at.strftime("%d.%m.%Y %H:%M") }}</p>
+  <p>Сумма: <b>{{ order.total_amount }} ₽</b></p>
+
+  <h3 style="margin-top: 20px;">Состав заказа</h3>
+
+  {% for it in items %}
+    <div class="cart-row">
+      <img class="cart-img" src="{{ it.product.image_url }}" alt="{{ it.product.name }}">
+      <div class="cart-info">
+        <div class="cart-title">{{ it.product.name }}</div>
+        <div class="cart-meta">
+          {{ it.quantity }} шт × {{ it.product.price }} ₽
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

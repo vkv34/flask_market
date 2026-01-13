@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h2>Мои заказы</h2>
+
+  {% if orders %}
+    {% for o in orders %}
+      <div class="cart-row">
+        <div class="cart-info">
+          <div class="cart-title">
+            <a href="{{ url_for('order_detail', order_id=o.id) }}">Заказ №{{ o.id }}</a>
+          </div>
+          <div class="cart-meta">
+            Статус: {{ o.status.name }} · Сумма: {{ o.total_amount }} ₽ · {{ o.created_at.strftime("%d.%m.%Y %H:%M") }}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>Заказов пока нет.</p>
+  {% endif %}
+</div>
+{% endblock %}

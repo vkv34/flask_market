@@ -14,7 +14,11 @@
             <div class="product-info">
                 <div class="product-title">{{product.name}}</div>
                 <div class="product-price">{{product.price}}</div>
+<<<<<<< HEAD
                 <button class="buy-btn" onclick="event.stopPropagation(); window.location.href='{{ url_for('add', pid=1) }}' ">Купить</button>
+=======
+                <button class="buy-btn" onclick="event.stopPropagation(); window.location.href='{{ url_for('add', pid=product.id) }}'">Купить</button>
+>>>>>>> 1b49eef19a4113a744fe71454db17205ba5bb6e7
             </div>
         </div>
         {% endfor %}

@@ -5,10 +5,41 @@
   <h2>Корзина</h2>
 
   {% for item in cart.items.values() %}
+<<<<<<< HEAD
     <p>
       {{ item.product.title }} × {{ item.qty }} = {{ item.total }} ₽
       <a href="{{ url_for('remove', pid=item.product.id) }}">❌</a>
     </p>
+=======
+    <div class="cart-row">
+      <img class="cart-img" src="{{ item.product.image_url }}" alt="{{ item.product.name }}">
+
+      <div class="cart-info">
+        <div class="cart-title">{{ item.product.name }}</div>
+        <div class="cart-meta">
+          {{ item.qty }} шт × {{ item.product.price }} ₽ = <b>{{ item.sum }} ₽</b>
+        </div>
+      </div>
+
+      <a class="cart-remove"
+         href="{{ url_for('remove', pid=item.product.id) }}"
+         onclick="event.stopPropagation();">
+        ❌
+      </a>
+      {% if current_user.is_authenticated %}
+        {% if cart.items.values()|list %}
+          <form method="post" action="{{ url_for('checkout') }}">
+            <button class="auth-btn" type="submit">Оплатить заказ</button>
+          </form>
+        {% else %}
+          <p>Корзина пуста</p>
+        {% endif %}
+      {% else %}
+        <p>Чтобы оплатить заказ — <a href="{{ url_for('login') }}">войдите</a>.</p>
+      {% endif %}
+
+    </div>
+>>>>>>> 1b49eef19a4113a744fe71454db17205ba5bb6e7
   {% endfor %}
 
   <h3>Итого: {{ cart.total_sum() }} ₽</h3>
